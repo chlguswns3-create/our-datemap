@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우리들의 공간</title>
+    <style>
+        body {
+            font-family: 'Apple SD Gothic Neo', sans-serif;
+            background-color: #fff0f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 { color: #ff6b81; }
+        .dday {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin: 20px 0;
+        }
+        p { color: #777; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>❤️ 우리 오늘부터 1일 ❤️</h1>
+        <div class="dday" id="dday-display">사랑한 지 1일째</div>
+        <p>현우와 OO이의 소중한 공간입니다.</p>
+    </div>
+
+    <script>
+        // 두 분이 사귀기 시작한 날짜를 입력하세요 (연, 월-1, 일)
+        // 예: 2026년 5월 20일이면 -> new Date(2026, 4, 20)  *월은 0부터 시작해서 5월은 4로 적어야 합니다!
+        const startDate = new Date(2026, 5, 1); 
+        const today = new Date();
+        
+        const timeDiff = today.getTime() - startDate.getTime();
+        const daysDiff = Math.floor(timeDiff / (1000 * 60 * 60 * 24)) + 1;
+        
+        document.getElementById('dday-display').innerText = `사랑한 지 ${daysDiff}일째`;
+    </script>
+
+</body>
+</html>
